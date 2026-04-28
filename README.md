@@ -1,1 +1,178 @@
-# 🎓 Student Hub - Discord Inspired Form UI\n\n> Aplikasi manajemen mahasiswa dengan desain modern Discord-like, dibangun dengan **OOP** dan **Separation of Concerns (SoC)**\n\n![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)\n![Status](https://img.shields.io/badge/status-Active-brightgreen.svg)\n![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow.svg)\n![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.0+-blue.svg)\n\n---\n\n## 🌟 Fitur Utama\n\n### 📋 Form Input Modern\n- ✅ Input form dengan validasi real-time\n- ✅ Pesan feedback visual (success/error/info)\n- ✅ Reset button untuk clear input\n- ✅ Responsive layout\n\n### 👥 Manajemen Mahasiswa\n- ✅ Tambah mahasiswa baru (nama, NIM, program studi)\n- ✅ Hapus mahasiswa dengan konfirmasi\n- ✅ View detail mahasiswa\n- ✅ Automatic list count update\n\n### 💾 Data Persistence\n- ✅ LocalStorage untuk simpan data\n- ✅ Data bertahan setelah refresh browser\n- ✅ Error handling untuk storage issues\n\n### 🎨 UI Discord-Like\n- ✅ Dark theme dengan gradient colors\n- ✅ Color palette: Blurple, Green, Red, Pink, Yellow\n- ✅ Smooth transitions & hover effects\n- ✅ Three-panel layout (sidebar, channels, main content)\n- ✅ Responsive design\n\n---\n\n## 🏗️ Arsitektur (MVP Pattern)\n\n```\n┌──────────────────────────────────────────────────────────┐\n│                    User Interface                         │\n│                  (DashboardView)                          │\n└──────────────────────────────────────────────────────────┘\n                          ↕\n┌──────────────────────────────────────────────────────────┐\n│                  Presenter Logic                          │\n│              (DashboardPresenter)                         │\n│         - Form validation & submission                    │\n│         - Event handling & coordination                   │\n└──────────────────────────────────────────────────────────┘\n                          ↕\n┌──────────────────────────────────────────────────────────┐\n│              Service Layer (Business Logic)               │\n│               (StudentService)                            │\n│         - CRUD operations & persistence                  │\n│         - Observer pattern notifications                 │\n└──────────────────────────────────────────────────────────┘\n                          ↕\n┌──────────────────────────────────────────────────────────┐\n│                   Data Models                             │\n│                  (Student)                                │\n│            - Data validation & integrity                 │\n└──────────────────────────────────────────────────────────┘\n```\n\n### Separation of Concerns:\n\n| Layer | Responsibility | File |\n|-------|----------------|------|\n| **Model** | Data representation & validation | `js/models/Student.js` |\n| **Service** | Business logic & data persistence | `js/services/StudentService.js` |\n| **View** | UI rendering & user interactions | `js/views/DashboardView.js` |\n| **Presenter** | Coordination & application logic | `js/presenters/DashboardPresenter.js` |\n\n---\n\n## 🚀 Quick Start\n\n### Prerequisites\n- Browser modern (Chrome, Firefox, Safari, Edge)\n- Text editor (VS Code, Sublime, dll)\n- (Optional) Python 3 untuk local server\n\n### Installation\n\n1. **Clone/Download project**\n```bash\ncd /path/to/Project_Four\n```\n\n2. **Run local server** (opsional, tapi recommended)\n```bash\n# Using Python 3\npython3 -m http.server 8000\n\n# Or using Node.js\nnpx http-server\n```\n\n3. **Buka di browser**\n```\nhttp://localhost:8000\n```\n\nAtau buka langsung file `index.html` di browser.\n\n---\n\n## 📖 Cara Menggunakan\n\n### 1. Menambah Mahasiswa\n```\n1. Isi form di panel kanan:\n   - Nama Lengkap: \"Rizky Pratama\"\n   - NIM: \"2312345678\"\n   - Program Studi: \"Teknik Informatika\"\n\n2. Klik tombol \"➕ Tambah Mahasiswa\"\n\n3. Lihat mahasiswa muncul di list kiri\n```\n\n### 2. Melihat Detail\n```\n1. Klik nama mahasiswa di daftar kiri\n2. Detail mahasiswa muncul di panel bawah\n3. Info: Nama, NIM, Program Studi\n```\n\n### 3. Menghapus Mahasiswa\n```\n1. Klik tombol ✕ merah di sebelah nama mahasiswa\n2. Konfirmasi penghapusan\n3. Mahasiswa dihapus dari daftar\n```\n\n### 4. Reset Form\n```\n1. Klik tombol \"🔄 Reset\"\n2. Semua input kosong kembali\n```\n\n---\n\n## 📁 Struktur File\n\n```\nProject_Four/\n├── index.html                          # Template HTML utama\n├── README.md                           # File ini\n├── ARCHITECTURE.md                     # Dokumentasi arsitektur\n│\n└── js/                                 # JavaScript source\n    ├── app.js                          # Entry point aplikasi\n    │\n    ├── models/\n    │   └── Student.js                  # Class Student dengan validasi\n    │\n    ├── services/\n    │   └── StudentService.js           # Service untuk CRUD & persistence\n    │\n    ├── views/\n    │   └── DashboardView.js            # Class untuk UI rendering\n    │\n    └── presenters/\n        └── DashboardPresenter.js       # Presenter untuk koordinasi\n```\n\n---\n\n## 🎨 Color Scheme\n\n### Discord Color Palette\n```\nBlurple      #7289da  ← Primary color (buttons, accents)\nGreen        #43b581  ← Success state\nYellow       #faa61a  ← Warning state\nRed          #f04747  ← Danger/Delete state\nPink         #eb459e  ← Info state\nPurple       #9c27b0  ← Accent\n\nDark Gray    #2c2f33  ← Main background\nDarker Gray  #1a1d20  ← Borders & accents\nLight Gray   #72767d  ← Secondary text\nWhite        #ffffff  ← Primary text\n```\n\n---\n\n## 💻 Technical Stack\n\n### Frontend\n- **HTML5** - Semantic markup\n- **Tailwind CSS** - Utility-first CSS framework\n- **Vanilla JavaScript (ES6+)** - No frameworks!\n\n### Architecture\n- **Pattern**: Model-View-Presenter (MVP)\n- **Modules**: ES6 Modules\n- **Data**: localStorage API\n- **Validation**: Custom Student class\n\n### Browser APIs Used\n- LocalStorage API\n- DOM API\n- Event API\n\n---\n\n## 🔐 Security Features\n\n✅ **HTML Escaping** - Prevents XSS attacks\n```javascript\n_escapeHtml(text) {\n  const div = document.createElement('div');\n  div.textContent = text;\n  return div.innerHTML;\n}\n```\n\n✅ **Input Validation** - Server-side (di model)\n```javascript\nvalidate() {\n  // Checks: min length, non-empty, etc\n  return { isValid: boolean, errors: string[] }\n}\n```\n\n✅ **Error Handling** - Try-catch blocks\n```javascript\ntry {\n  this.service.add(student);\n} catch (error) {\n  this.view.showMessage(`Error: ${error.message}`, 'error');\n}\n```\n\n---\n\n## 📊 Data Flow\n\n```\nUser Input\n    ↓\nView.onFormSubmit()\n    ↓\nPresenter._handleFormSubmit()\n    ├─ Get form data: view.getFormData()\n    ├─ Create model: new Student(...)\n    ├─ Validate: student.validate()\n    └─ Add to service: service.add(student)\n        ↓\n    Service._persist() → LocalStorage\n        ↓\n    Service._notifyListeners() → Observer callback\n        ↓\n    Presenter._refresh()\n        ├─ service.getAll()\n        └─ view.renderList(students)\n            ↓\n        UI Updated ✅\n```\n\n---\n\n## 🧪 Testing\n\nKarena struktur MVP dengan dependency injection, testing menjadi mudah:\n\n```javascript\n// Mock view untuk unit test\nconst mockView = {\n  getFormData: () => ({ name: 'Test', nim: '123', major: 'IT' }),\n  showMessage: jest.fn(),\n  renderList: jest.fn(),\n};\n\n// Test presenter logic\nconst presenter = new DashboardPresenter(mockView, service);\n// ... assertions\n```\n\nFuture: Bisa add Jest, Mocha, atau testing framework lainnya.\n\n---\n\n## 🐛 Troubleshooting\n\n### Form tidak submit?\n- Pastikan semua field terisi\n- Check browser console untuk error\n- Refresh page jika stuck\n\n### Data hilang setelah refresh?\n- Buka DevTools → Application → LocalStorage\n- Cek apakah ada key `students`\n- Clear cache jika data corrupt\n\n### Styling tidak load?\n- Pastikan Tailwind CDN aktif\n- Check browser console untuk 403/404 errors\n- Try hard refresh (Ctrl+Shift+R atau Cmd+Shift+R)\n\n### JavaScript error di console?\n- Check apakah semua file terimport dengan benar\n- Pastikan path ke file relatif benar\n- Verify file tidak ada typo\n\n---\n\n## 📈 Performance\n\n- **Bundle Size**: ~15KB HTML + CSS + JS (minified)\n- **Load Time**: <1s (dengan network connection)\n- **Memory**: <5MB (all in-memory operations)\n- **Rendering**: <16ms per frame (60fps)\n\n---\n\n## 🎯 Best Practices Implemented\n\n| Practice | Implementation | Benefit |\n|----------|----------------|----------|\n| **SoC** | Separated Model, Service, View, Presenter | Easy to maintain & test |\n| **OOP** | Classes with clear responsibilities | Reusable & extensible |\n| **DI** | Constructor injection | Loose coupling |\n| **Observer** | Service event listeners | Real-time updates |\n| **Clean Code** | JSDoc comments, meaningful names | Self-documenting |\n| **Security** | HTML escaping, input validation | Safe from XSS |\n| **Error Handling** | Try-catch & validation | Robust application |\n\n---\n\n## 🚀 Future Enhancements\n\n- [ ] Edit existing mahasiswa\n- [ ] Search/filter functionality\n- [ ] Export data ke CSV\n- [ ] Dark/Light mode toggle\n- [ ] Responsive mobile layout\n- [ ] Unit tests with Jest\n- [ ] Backend API integration\n- [ ] Database persistence\n- [ ] User authentication\n- [ ] Multi-user support\n\n---\n\n## 📝 License\n\nOpen source untuk keperluan pembelajaran.\n\n---\n\n## 👨‍💻 Author\n\nCreated as part of web development learning at Kampus.\n\n**Technologies Used**:\n- Vanilla JavaScript (OOP & Functional)\n- HTML5 Semantic\n- Tailwind CSS\n- MVP Architecture Pattern\n\n---\n\n## 📞 Support\n\nAda pertanyaan atau bug? Silakan:\n1. Check ARCHITECTURE.md untuk detail teknis\n2. Review kode di folder `js/`\n3. Check browser console untuk error messages\n\n---\n\n**Last Updated**: 2026-04-28  \n**Version**: 1.0.0  \n**Status**: ✅ Ready for Production\n"}}]}
+🎓 Student Hub - UI Form Terinspirasi Discord
+
+    Aplikasi manajemen mahasiswa dengan desain modern ala Discord, dibangun menggunakan prinsip OOP dan Separation of Concerns (SoC).
+
+🌟 Fitur Utama
+📋 Input Form Modern
+
+    ✅ Validasi form secara real-time.
+
+    ✅ Pesan umpan balik visual (sukses/error/info).
+
+    ✅ Tombol reset untuk membersihkan input.
+
+    ✅ Layout responsif.
+
+👥 Manajemen Mahasiswa
+
+    ✅ Tambah mahasiswa baru (Nama, NIM, Program Studi).
+
+    ✅ Hapus data mahasiswa dengan konfirmasi.
+
+    ✅ Lihat detail data mahasiswa.
+
+    ✅ Pembaruan jumlah daftar secara otomatis.
+
+💾 Penyimpanan Data (Persistence)
+
+    ✅ Menggunakan LocalStorage untuk menyimpan data.
+
+    ✅ Data tetap tersimpan meskipun browser di-refresh.
+
+    ✅ Penanganan error untuk masalah penyimpanan.
+
+🎨 UI ala Discord
+
+    ✅ Tema gelap (Dark Mode) dengan warna gradien.
+
+    ✅ Palet Warna: Blurple, Hijau, Merah, Pink, Kuning.
+
+    ✅ Transisi halus & efek hover.
+
+    ✅ Layout tiga panel (sidebar, channel, konten utama).
+
+    🚀 Memulai Cepat
+Prasyarat
+
+    Browser modern (Chrome, Firefox, Safari, Edge).
+
+    Text editor (VS Code, Sublime, dll).
+
+    (Opsional) Python 3 untuk server lokal.
+
+Instalasi
+
+    Clone/Unduh Proyek
+
+Bash
+
+cd /path/to/Project_Four
+
+    Jalankan Server Lokal (Opsional, tapi sangat disarankan)
+
+Bash
+
+# Menggunakan Python 3
+python3 -m http.server 8000
+
+# Atau menggunakan Node.js
+npx http-server
+
+    Buka di Browser
+
+http://localhost:8000
+
+Atau buka langsung file index.html di browser Anda.
+📖 Cara Penggunaan
+1. Menambah Mahasiswa
+
+    Isi form di panel kanan: Nama Lengkap, NIM, dan Program Studi.
+
+    Klik tombol "➕ Tambah Mahasiswa".
+
+    Data mahasiswa akan muncul di daftar sebelah kiri.
+
+2. Melihat Detail
+
+    Klik nama mahasiswa pada daftar di panel kiri.
+
+    Detail lengkap akan muncul di panel bawah.
+
+3. Menghapus Mahasiswa
+
+    Klik tombol ✕ merah di samping nama mahasiswa.
+
+    Konfirmasi penghapusan pada dialog yang muncul.
+
+4. Reset Form
+
+    Klik tombol "🔄 Reset" untuk mengosongkan semua field input.
+
+📁 Struktur File
+
+Project_Four/
+├── index.html                  # Template utama HTML
+├── README.md                   # Dokumentasi ini
+├── ARCHITECTURE.md             # Dokumentasi teknis arsitektur
+│
+└── js/                         # Sumber kode JavaScript
+    ├── app.js                  # Titik masuk (entry point) aplikasi
+    │
+    ├── models/
+    │   └── Student.js          # Class Student dengan validasi
+    │
+    ├── services/
+    │   └── StudentService.js   # Layanan untuk CRUD & persistensi
+    │
+    ├── views/
+    │   └── DashboardView.js    # Class untuk rendering UI
+    │
+    └── presenters/
+        └── DashboardPresenter.js # Presenter untuk koordinasi logika
+
+🎨 Skema Warna (Discord Palette)
+
+    Blurple (#7289da): Warna utama (tombol, aksen).
+
+    Hijau (#43b581): Indikator sukses.
+
+    Kuning (#faa61a): Indikator peringatan.
+
+    Merah (#f04747): Indikator bahaya/hapus.
+
+    Abu-abu Tua (#2c2f33): Latar belakang utama.
+
+🔐 Fitur Keamanan
+
+✅ HTML Escaping - Mencegah serangan XSS.
+✅ Validasi Input - Dilakukan di sisi Model untuk memastikan integritas data.
+✅ Error Handling - Menggunakan blok try-catch untuk menangani kegagalan sistem secara elegan.
+📊 Alur Data
+
+    Input Pengguna → Diterima oleh View.
+
+    Presenter → Mengambil data dari View, membuat Model, dan memvalidasinya.
+
+    Service → Menyimpan data ke LocalStorage dan memberi tahu (notify) perubahan.
+
+    Update UI → Presenter memerintahkan View untuk me-render ulang daftar terbaru.
+
+🎯 Praktik Terbaik (Best Practices)
+Praktik	Implementasi	Manfaat
+SoC	Pemisahan Model, Service, View, Presenter	Mudah dirawat & diuji
+OOP	Class dengan tanggung jawab spesifik	Kode reusable & modular
+DI	Constructor injection	Ketergantungan antar class yang rendah
+Observer	Listener pada Service	Pembaruan UI secara real-time
+🚀 Pengembangan Mendatang
+
+    [ ] Fitur Edit data mahasiswa.
+
+    [ ] Fitur Pencarian (Search) & Filter.
+
+    [ ] Ekspor data ke format CSV.
+
+    [ ] Mode Terang/Gelap (Light/Dark Mode).
+
+    [ ] Integrasi ke Backend API & Database sungguhan.
+
+📝 Lisensi
+
+Open source untuk keperluan pembelajaran.
+
+Penulis: Dibuat sebagai bagian dari pembelajaran pengembangan web di Kampus.
+
+Terakhir Diperbarui: 2026-04-28
+
+Versi: 1.0.0
+
+Status: ✅ Siap Digunakan
