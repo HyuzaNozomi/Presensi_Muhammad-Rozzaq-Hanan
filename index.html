@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Hub - Discord Inspired</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'discord-dark': '#36393f',
+            'discord-darker': '#2c2f33',
+            'discord-black': '#23272a',
+            'discord-blurple': '#7289da',
+            'discord-green': '#43b581',
+            'discord-yellow': '#faa61a',
+            'discord-red': '#f04747',
+            'discord-pink': '#eb459e',
+            'discord-purple': '#9c27b0',
+          },
+          fontFamily: {
+            'discord': ['Whitney', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Whitney', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif; }
+    body { @apply bg-gradient-to-br from-[#0a0f1f] via-[#1a1f35] to-[#0d1428] text-white; background-attachment: fixed; }
+    .smooth-transition { @apply transition-all duration-200 ease-out; }
+    .gradient-vibrant { background: linear-gradient(135deg, #7289da 0%, #eb459e 50%, #43b581 100%); }
+    .glow-effect { box-shadow: 0 0 20px rgba(114, 137, 218, 0.4), 0 0 40px rgba(235, 69, 158, 0.2); }
+    .password-toggle { @apply cursor-pointer select-none hover:text-[#7289da] smooth-transition; }
+    
+    /* Marquee Animation */
+    .marquee-container {
+      width: 100%;
+      height: 80px;
+      overflow: hidden;
+      position: relative;
+      border-top: 1px solid rgba(114, 137, 218, 0.2);
+      border-bottom: 1px solid rgba(114, 137, 218, 0.2);
+    }
+    
+    .marquee-content {
+      display: flex;
+      flex-direction: column;
+      animation: marqueeVertical 8s linear infinite;
+      gap: 16px;
+      padding: 8px 0;
+    }
+    
+    .marquee-item {
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      white-space: nowrap;
+      padding: 6px 8px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, rgba(114, 137, 218, 0.2) 0%, rgba(235, 69, 158, 0.1) 100%);
+      border-left: 2px solid #7289da;
+      color: #7289da;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 300ms ease;
+    }
+    
+    .marquee-item:hover {
+      background: linear-gradient(135deg, rgba(114, 137, 218, 0.4) 0%, rgba(235, 69, 158, 0.2) 100%);
+      color: #eb459e;
+      border-left-color: #eb459e;
+      transform: scale(1.05);
+    }
+    
+    @keyframes marqueeVertical {
+      0% {
+        transform: translateY(0);
+      }
+      100% {
+        transform: translateY(-100%);
+      }
+    }
+    
+    /* Pause animation on container hover */
+    .marquee-container:hover .marquee-content {
+      animation-play-state: paused;
+    }
+    
+    /* Smooth gradient for marquee edges */
+    .marquee-gradient-mask {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(9, 9, 15, 0.8) 0%, transparent 20%, transparent 80%, rgba(9, 9, 15, 0.8) 100%);
+    }
+  </style>
+</head>
+<body class="overflow-hidden">
+  <div class="flex h-screen gap-0">
+    <!-- SIDEBAR -->
+    <aside class="w-24 bg-gradient-to-b from-[#1a1f35] via-[#0f1425] to-[#09090f] border-r border-[#7289da]/20 flex flex-col items-center py-6 gap-4 glow-effect">
+      <div class="w-12 h-12 gradient-vibrant rounded-2xl flex items-center justify-center text-2xl font-bold hover:rounded-lg smooth-transition cursor-pointer shadow-lg hover:shadow-2xl hover:shadow-[#7289da]/50">🎓</div>
+      <div class="h-px w-8 bg-gradient-to-r from-transparent via-[#7289da]/40 to-transparent"></div>
+
+      <!-- MARQUEE ANIMATION -->
+      <div class="marquee-container flex-1 w-full">
+        <div class="marquee-gradient-mask"></div>
+        <div id="studentMarquee" class="marquee-content">
+          <!-- Student names will be populated here -->
+          <div class="marquee-item">Belum ada mahasiswa</div>
+        </div>
+      </div>
+
+      <!-- <div class="w-10 h-10 bg-gradient-to-br from-[#43b581] to-[#2d9d5e] rounded-3xl hover:rounded-2xl smooth-transition cursor-pointer shadow-md opacity-70 hover:opacity-100"></div>
+      <div class="w-10 h-10 bg-gradient-to-br from-[#faa61a] to-[#d48a0a] rounded-3xl hover:rounded-2xl smooth-transition cursor-pointer shadow-md opacity-70 hover:opacity-100"></div>
+      <div class="w-10 h-10 bg-gradient-to-br from-[#eb459e] to-[#c01a6f] rounded-3xl hover:rounded-2xl smooth-transition cursor-pointer shadow-md opacity-70 hover:opacity-100"></div> -->
+    </aside>
+
+    <!-- CHANNEL SIDEBAR -->
+    <section class="w-72 bg-gradient-to-b from-[#1a1f3a] via-[#0f1425] to-[#080c18] border-r border-[#7289da]/30 flex flex-col overflow-hidden">
+      <header class="px-5 py-4 border-b border-[#7289da]/20 bg-gradient-to-r from-[#7289da]/10 to-[#eb459e]/5 backdrop-blur">
+        <p class="text-xs font-bold text-[#7289da] uppercase tracking-wider mb-2">📚 Kampus</p>
+        <h2 class="text-xl font-black bg-gradient-to-r from-[#7289da] via-[#eb459e] to-[#43b581] bg-clip-text text-transparent">Daftar Mahasiswa</h2>
+        <span id="studentCount" class="inline-block mt-2 text-xs font-semibold text-white bg-gradient-to-r from-[#7289da]/30 to-[#eb459e]/30 px-3 py-1 rounded-full border border-[#7289da]/50">0 mahasiswa</span>
+      </header>
+      <ul id="studentList" class="flex-1 overflow-y-auto space-y-1 px-2 py-3"></ul>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 bg-gradient-to-br from-[#0f1425] via-[#1a1f35] to-[#080c18] flex flex-col overflow-hidden">
+      <header class="px-8 py-6 border-b border-[#7289da]/20 bg-gradient-to-r from-[#7289da]/10 via-[#eb459e]/5 to-transparent backdrop-blur glow-effect">
+        <h1 class="text-4xl font-black bg-gradient-to-r from-[#7289da] via-[#eb459e] to-[#43b581] bg-clip-text text-transparent">✨ Student Hub</h1>
+        <p class="text-[#7289da]/80 text-sm mt-1 font-medium">Manage mahasiswa</p>
+      </header>
+
+      <div class="flex-1 overflow-y-auto px-8 py-6 space-y-6">
+        <!-- FORM SECTION -->
+        <section class="bg-gradient-to-br from-[#1a1f3a]/80 to-[#0f1425]/60 border border-[#7289da]/40 rounded-xl p-6 shadow-2xl hover:border-[#7289da]/60 smooth-transition backdrop-blur glow-effect">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-8 h-8 gradient-vibrant rounded-lg flex items-center justify-center">📝</div>
+            <h2 class="text-xl font-bold bg-gradient-to-r from-white to-[#7289da] bg-clip-text text-transparent">Input Mahasiswa Baru</h2>
+          </div>
+
+          <form id="studentForm" class="space-y-4" novalidate>
+            <!-- Row 1: Nama & NIM -->
+            <div class="grid grid-cols-2 gap-4">
+              <label class="flex flex-col gap-2">
+                <span class="text-xs font-bold text-[#7289da] uppercase tracking-widest">Nama Lengkap</span>
+                <input id="nameInput" type="text" placeholder="Contoh: Hana" 
+                  class="bg-[#0f1425]/60 border border-[#7289da]/40 rounded-lg px-4 py-3 text-white placeholder-[#7289da]/50 focus:border-[#7289da] focus:outline-none focus:ring-2 focus:ring-[#7289da]/40 smooth-transition backdrop-blur"
+                  autocomplete="name">
+              </label>
+
+              <label class="flex flex-col gap-2">
+                <span class="text-xs font-bold text-[#eb459e] uppercase tracking-widest">NIM</span>
+                <input id="nimInput" type="text" placeholder="202412004" 
+                  class="bg-[#0f1425]/60 border border-[#eb459e]/40 rounded-lg px-4 py-3 text-white placeholder-[#eb459e]/50 focus:border-[#eb459e] focus:outline-none focus:ring-2 focus:ring-[#eb459e]/40 smooth-transition backdrop-blur"
+                  autocomplete="off">
+              </label>
+            </div>
+
+            <!-- Row 2: Program Studi & Jenis Kelamin -->
+            <div class="grid grid-cols-2 gap-4">
+              <label class="flex flex-col gap-2">
+                <span class="text-xs font-bold text-[#43b581] uppercase tracking-widest">Program Studi</span>
+                <input id="majorInput" type="text" placeholder="Teknik Informatika" 
+                  class="bg-[#0f1425]/60 border border-[#43b581]/40 rounded-lg px-4 py-3 text-white placeholder-[#43b581]/50 focus:border-[#43b581] focus:outline-none focus:ring-2 focus:ring-[#43b581]/40 smooth-transition backdrop-blur"
+                  autocomplete="off">
+              </label>
+
+              <label class="flex flex-col gap-2">
+                <span class="text-xs font-bold text-[#faa61a] uppercase tracking-widest">Jenis Kelamin</span>
+                <select id="genderInput" 
+                  class="bg-[#0f1425]/60 border border-[#faa61a]/40 rounded-lg px-4 py-3 text-white focus:border-[#faa61a] focus:outline-none focus:ring-2 focus:ring-[#faa61a]/40 smooth-transition cursor-pointer backdrop-blur">
+                  <option value="" disabled selected>Pilih jenis kelamin</option>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Row 3: Tanggal Lahir & Agama -->
+            <div class="grid grid-cols-2 gap-4">
+              <label class="flex flex-col gap-2">
+                <span class="text-xs font-bold text-[#9c27b0] uppercase tracking-widest">Tanggal Lahir</span>
+                <input id="dobInput" type="date" 
+                  class="bg-[#0f1425]/60 border border-[#9c27b0]/40 rounded-lg px-4 py-3 text-white focus:border-[#9c27b0] focus:outline-none focus:ring-2 focus:ring-[#9c27b0]/40 smooth-transition cursor-pointer backdrop-blur"
+                  autocomplete="off">
+              </label>
+
+              <label class="flex flex-col gap-2">
+                <span class="text-xs font-bold text-[#eb459e] uppercase tracking-widest">Agama</span>
+                <select id="religionInput" 
+                  class="bg-[#0f1425]/60 border border-[#eb459e]/40 rounded-lg px-4 py-3 text-white focus:border-[#eb459e] focus:outline-none focus:ring-2 focus:ring-[#eb459e]/40 smooth-transition cursor-pointer backdrop-blur">
+                  <option value="" disabled selected>Pilih agama</option>
+                  <option value="Islam">Islam</option>
+                  <option value="Kristen Protestan">Kristen Protestan</option>
+                  <option value="Kristen Katolik">Kristen Katolik</option>
+                  <option value="Hindu">Hindu</option>
+                  <option value="Buddha">Buddha</option>
+                  <option value="Konghucu">Konghucu</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Row 4: Alamat (Full Width) -->
+            <label class="flex flex-col gap-2">
+              <span class="text-xs font-bold text-[#7289da] uppercase tracking-widest">Alamat Lengkap</span>
+              <textarea id="addressInput" placeholder="Contoh: Jl. GajahMada No.02, Kelurahan..., Kecamatan..., Kota..." rows="3"
+                class="bg-[#0f1425]/60 border border-[#7289da]/40 rounded-lg px-4 py-3 text-white placeholder-[#7289da]/50 focus:border-[#43b581] focus:outline-none focus:ring-2 focus:ring-[#43b581]/40 smooth-transition resize-none backdrop-blur"
+                autocomplete="off"></textarea>
+            </label>
+
+            <!-- Row 5: Password with Toggle -->
+            <label class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#7289da] uppercase tracking-widest">Password</span>
+                <span id="passwordToggle" class="text-xs font-semibold text-[#7289da] password-toggle hover:text-[#eb459e]">👁️ Tampilkan</span>
+              </div>
+              <div class="relative">
+                <input id="passwordInput" type="password" placeholder="Minimal 8 karakter" 
+                  class="w-full bg-[#0f1425]/60 border border-[#7289da]/40 rounded-lg px-4 py-3 text-white placeholder-[#7289da]/50 focus:border-[#f04747] focus:outline-none focus:ring-2 focus:ring-[#f04747]/40 smooth-transition backdrop-blur"
+                  autocomplete="new-password">
+              </div>
+            </label>
+
+            <div class="flex gap-3 pt-2">
+              <button type="submit" class="flex-1 bg-gradient-to-r from-[#7289da] via-[#eb459e] to-[#43b581] hover:shadow-xl hover:shadow-[#7289da]/50 text-white font-bold py-3 rounded-lg smooth-transition shadow-lg uppercase text-sm tracking-wide border border-[#7289da]/40">
+                ➕ Tambah Mahasiswa
+              </button>
+              <button type="button" id="resetBtn" class="px-6 bg-[#0f1425]/60 hover:bg-[#1a1f3a] text-white font-bold py-3 rounded-lg smooth-transition border border-[#7289da]/40 hover:border-[#7289da]/70 hover:shadow-lg hover:shadow-[#7289da]/20">
+                🔄 Reset
+              </button>
+            </div>
+
+            <p id="formMessage" class="text-sm text-white bg-[#0f1425]/60 border border-[#7289da]/40 rounded-lg px-4 py-3 mt-3 backdrop-blur">
+              ✨ Isi semua field dan klik Tambah untuk menambahkan mahasiswa baru.
+            </p>
+          </form>
+        </section>
+
+        <!-- DETAIL SECTION -->
+        <section class="bg-gradient-to-br from-[#1a1f3a]/80 to-[#0f1425]/60 border border-[#43b581]/40 rounded-xl p-6 shadow-2xl backdrop-blur glow-effect">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 bg-gradient-to-br from-[#43b581] to-[#7289da] rounded-lg flex items-center justify-center">📋</div>
+            <h2 class="text-xl font-bold bg-gradient-to-r from-[#43b581] to-[#7289da] bg-clip-text text-transparent">Detail Mahasiswa</h2>
+          </div>
+          <div id="studentDetail" class="text-[#b9bbbe] text-center py-8">
+            <p class="text-sm">Pilih mahasiswa dari daftar untuk melihat detail lengkap.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
